@@ -9,7 +9,7 @@
 window.ShubhVideoEngine = (function () {
   var VW = 720;
   var VH = 1280;
-  var DURATION_MS = 16000; // 4 Scenes x 4 seconds
+  var DURATION_MS = 60000; // 4 Scenes x 4 seconds
 
   function easeOutCubic(t) {
     t = Math.max(0, Math.min(1, t));
