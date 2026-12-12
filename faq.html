@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frequently Asked Questions — ShubhInvite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poiret+One&family=Yeseva+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="sitePromoMount"></div>
+  <div id="siteHeaderMount"></div>
+
+  <section class="section mandala-bg" style="padding:52px 0 30px; text-align:center;">
+    <div class="container" style="max-width:740px;">
+      <span class="pill-badge">Help Center</span>
+      <h1 class="font-serif" style="font-size:clamp(34px,4.5vw,52px); color:var(--maroon); margin:12px 0 10px;">Frequently Asked Questions</h1>
+      <p style="color:var(--ink-muted); margin:0;">Everything you need to know about creating, customizing, sharing, and exporting your Indian wedding invitation.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:16px;">
+    <div class="container" style="max-width:820px;" id="faqContainer"></div>
+    <div style="text-align:center; margin-top:32px;">
+      <p style="color:var(--ink-muted); margin-bottom:14px;">Still have a question? Our team replies on WhatsApp &amp; email.</p>
+      <a href="contact.html" class="btn btn-maroon">Contact Support &rarr;</a>
+    </div>
+  </section>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="themes-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    ShubhApp.mountChrome("faq");
+    var FAQS = [
+      { q: "Do my guests need to install an app to view the invitation?", a: "No. Your invitation opens straight in Chrome, Safari, or any phone browser when guests tap the link on WhatsApp — zero app downloads or sign-ins required." },
+      { q: "Are the 3-Page PDF, HD Photo, and 9:16 Video all included?", a: "Yes! Every plan includes the interactive wedding webpage, a direct 3-page A5 print-ready PDF download, an HD PNG cover photo for WhatsApp Status, and an in-browser 9:16 animated invitation reel." },
+      { q: "Can I switch between the 50 themes after entering my details?", a: "Yes. Your couple names, couple portrait photo, parent details, and 4 ceremony timings carry over automatically across all 50 themes whenever you switch." },
+      { q: "Is the scratch-to-reveal Save the Date included on every design?", a: "Yes, every single theme includes the interactive Palace Gate opener and gold-foil Scratch-to-Reveal Date card on the live guest webpage." },
+      { q: "How do I track guest RSVPs and meal preferences?", a: "Whenever a guest submits the RSVP form on your invitation webpage, it appears immediately inside your Host Dashboard where you can view headcounts and export the full list to Excel/CSV." },
+      { q: "Can I moderate the Wishes Wall before guests see messages?", a: "Yes, from the Host Dashboard you can hide or remove any message posted on your Wishes Wall in one click." },
+      { q: "How do I accept real UPI / Card payments when I host this website?", a: "Open themes-data.js, set window.RAZORPAY_CONFIG.enabled = true, paste your live Razorpay key_id, and include Razorpay's checkout script on pricing.html." }
+    ];
+
+    var container = document.getElementById("faqContainer");
+    container.innerHTML = FAQS.map(function (item, idx) {
+      return '<div class="faq-item ' + (idx === 0 ? 'open' : '') + '">' +
+        '<button type="button" class="faq-q"><span>' + ShubhApp.escapeHtml(item.q) + '</span><span class="faq-plus">+</span></button>' +
+        '<div class="faq-a">' + ShubhApp.escapeHtml(item.a) + '</div>' +
+      '</div>';
+    }).join("");
+
+    container.querySelectorAll(".faq-q").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+  </script>
+</body>
+</html>

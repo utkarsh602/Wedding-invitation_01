@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Support — ShubhInvite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poiret+One&family=Yeseva+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="sitePromoMount"></div>
+  <div id="siteHeaderMount"></div>
+
+  <section class="section mandala-bg" style="padding:52px 0 32px; text-align:center;">
+    <div class="container" style="max-width:740px;">
+      <span class="pill-badge">Support &bull; Mon&ndash;Sat, 10 AM &ndash; 7 PM IST</span>
+      <h1 class="font-serif" style="font-size:clamp(34px,4.5vw,52px); color:var(--maroon); margin:12px 0 10px;">Get in Touch</h1>
+      <p style="color:var(--ink-muted); margin:0;">Questions about customising a theme, bulk wedding planner credits, or publishing your invite? We usually reply within one business day.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:16px;">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:14px;">Send Us a Message</h3>
+          <form id="contactForm">
+            <div class="form-group"><label for="cName">Your Name *</label><input id="cName" type="text" required placeholder="e.g., Ananya Sharma" /></div>
+            <div class="form-row">
+              <div class="form-group"><label for="cEmail">Email *</label><input id="cEmail" type="email" required placeholder="you@example.com" /></div>
+              <div class="form-group"><label for="cPhone">WhatsApp Number</label><input id="cPhone" type="tel" placeholder="+91 98..." /></div>
+            </div>
+            <div class="form-group">
+              <label for="cTopic">Topic</label>
+              <select id="cTopic"><option>Custom Theme Request</option><option>Payment &amp; Billing</option><option>Wedding Planner Bulk Credits</option><option>Technical Support</option></select>
+            </div>
+            <div class="form-group"><label for="cMsg">Message *</label><textarea id="cMsg" rows="4" required placeholder="Tell us about your wedding date and how we can help..."></textarea></div>
+            <button type="submit" class="btn btn-maroon" style="width:100%;">Send Message &rarr;</button>
+          </form>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="card">
+            <h3>Direct Support Channels</h3>
+            <p style="margin-top:8px;"><strong>Email:</strong> support@shubhinvite.in</p>
+            <p style="margin-top:6px;"><strong>WhatsApp Desk:</strong> +91 98480 12345</p>
+            <p style="margin-top:6px;"><strong>Hours:</strong> Monday &ndash; Saturday, 10:00 AM &ndash; 7:00 PM IST</p>
+            <p style="margin-top:6px;"><strong>Studio Office:</strong> Hyderabad, Telangana, India</p>
+            <div style="margin-top:16px;">
+              <a href="https://wa.me/919848012345?text=Hi%20ShubhInvite%20Team%2C%20I%20need%20help%20with%20my%20wedding%20invitation." target="_blank" class="btn btn-gold">Chat on WhatsApp &#8599;</a>
+            </div>
+          </div>
+
+          <div class="card" id="legal">
+            <h3>Privacy, Terms &amp; Refund Policy</h3>
+            <p style="margin-top:8px; font-size:13px;"><strong>Privacy:</strong> All couple details, photos, and RSVPs in this standalone build stay private inside your own browser&rsquo;s <code>localStorage</code> until you connect your own cloud database.</p>
+            <p style="margin-top:8px; font-size:13px;"><strong>Refunds:</strong> Unused single-theme or bundle plans are eligible for a full refund within 24 hours of purchase prior to publishing or exporting watermark-free files.</p>
+            <p style="margin-top:8px; font-size:13px;"><strong>Terms:</strong> All 50 SVG architectural borders and templates are licensed for personal weddings or client events under the Studio 10-Pack.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="themes-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    ShubhApp.mountChrome("contact");
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      e.target.reset();
+      ShubhApp.showToast("Thank you! Your support request has been received.");
+    });
+  </script>
+</body>
+</html>

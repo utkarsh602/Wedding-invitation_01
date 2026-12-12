@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>50 Indian Wedding Invitation Themes — ShubhInvite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poiret+One&family=Yeseva+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="sitePromoMount"></div>
+  <div id="siteHeaderMount"></div>
+
+  <section class="section mandala-bg" style="padding:42px 0 28px; border-bottom:1px solid rgba(197,155,67,0.22);">
+    <div class="container">
+      <div class="pill-badge" style="margin-bottom:10px;"><span class="pulse-dot"></span> 50 Handcrafted Designs &bull; Website + Video + 3-Page PDF</div>
+      <h1 class="font-serif" style="font-size:clamp(34px,4.5vw,52px); color:var(--maroon); margin:0 0 8px;">Explore All 50 Wedding Themes</h1>
+      <p style="color:var(--ink-muted); max-width:660px; margin:0 0 20px;">Preview any theme live as a real guest invitation webpage or open it directly in the Live Studio to upload your couple photo and generate PDFs.</p>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:14px;">
+        <input id="themeSearch" type="text" placeholder="Search 50 themes (e.g., Jaipur, Tamil, Sikh, Nikaah, Bengali, Goa, Art Deco)..." style="max-width:440px; background:#fff;" />
+        <span id="themeCountLabel" style="font-size:13px; font-weight:700; color:var(--gold-dark);">Showing 50 of 50 themes</span>
+      </div>
+      <div class="filter-bar" id="catFilterBar"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:34px;">
+    <div class="container">
+      <div class="template-grid" id="allThemesGrid"></div>
+    </div>
+  </section>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="themes-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    ShubhApp.mountChrome("templates");
+
+    var activeCat = "All";
+    var searchQ = "";
+    var coupleData = ShubhStore.getData();
+
+    function renderCategoryBar() {
+      var cats = ["All"];
+      window.SHUBH_THEMES.forEach(function (t) {
+        if (cats.indexOf(t.category) === -1) cats.push(t.category);
+      });
+      var bar = document.getElementById("catFilterBar");
+      bar.innerHTML = cats.map(function (c) {
+        var cnt = c === "All" ? window.SHUBH_THEMES.length : window.SHUBH_THEMES.filter(function (x) { return x.category === c; }).length;
+        return '<button type="button" class="filter-pill ' + (c === activeCat ? 'active' : '') + '" data-cat="' + ShubhApp.escapeHtml(c) + '">' + ShubhApp.escapeHtml(c) + ' (' + cnt + ')</button>';
+      }).join("");
+      bar.querySelectorAll(".filter-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeCat = btn.getAttribute("data-cat");
+          renderCategoryBar();
+          renderThemes();
+        });
+      });
+    }
+
+    function renderThemes() {
+      var q = searchQ.trim().toLowerCase();
+      var list = window.SHUBH_THEMES.filter(function (t) {
+        if (activeCat !== "All" && t.category !== activeCat) return false;
+        if (!q) return true;
+        return (t.name + " " + t.category + " " + t.tags.join(" ")).toLowerCase().indexOf(q) !== -1;
+      });
+      document.getElementById("themeCountLabel").textContent = "Showing " + list.length + " of " + window.SHUBH_THEMES.length + " themes";
+      var coupleTxt = ShubhApp.escapeHtml(coupleData.brideName + " & " + coupleData.groomName);
+      var grid = document.getElementById("allThemesGrid");
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center;">No themes matched your search. Try clearing the search box.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(function (t) {
+        var textCol = t.isDarkCover ? t.inkLight : t.inkDark;
+        var unlocked = ShubhStore.isUnlocked(t.slug);
+        return '<article class="tpl-card">' +
+          '<div class="tpl-preview-box" style="background:linear-gradient(145deg,' + t.bg1 + ',' + t.bg2 + '); color:' + textCol + ';">' +
+            '<div class="tpl-preview-frame" style="border-color:' + t.accent + '66;"></div>' +
+            '<div class="tpl-top-meta">' +
+              '<div class="tpl-swatches"><span class="swatch-dot" style="background:' + t.bg1 + '"></span><span class="swatch-dot" style="background:' + t.accent + '"></span><span class="swatch-dot" style="background:' + t.innerBg + '"></span></div>' +
+              '<span class="tpl-cat-badge">' + (unlocked ? '&#10003; Unlocked' : (t.badge || t.category)) + '</span>' +
+            '</div>' +
+            '<div class="tpl-center-showcase">' +
+              '<div style="font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:' + (t.isDarkCover ? t.accentLight : t.accent) + ';">#' + t.slug.slice(0,2) + ' &bull; ' + ShubhApp.escapeHtml(t.category) + '</div>' +
+              '<div class="tpl-mini-names">' + coupleTxt + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="tpl-body">' +
+            '<div>' +
+              '<div class="tpl-title-row"><h3 class="tpl-title">' + ShubhApp.escapeHtml(t.name) + '</h3><span class="tpl-price">' + (unlocked ? 'Paid' : '&#8377;' + t.price) + '</span></div>' +
+              '<div class="tpl-tags">' + t.tags.map(function (tg) { return '<span class="tpl-tag">' + ShubhApp.escapeHtml(tg) + '</span>'; }).join("") + '</div>' +
+            '</div>' +
+            '<div class="tpl-actions">' +
+              '<a href="invitation.html?theme=' + t.slug + '" class="btn">Live Demo</a>' +
+              '<a href="builder.html?theme=' + t.slug + '&tab=video" class="btn btn-gold">Video</a>' + '<a href="builder.html?theme=' + t.slug + '" class="btn btn-maroon">PDF &rarr;</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+    }
+
+    document.getElementById("themeSearch").addEventListener("input", function (e) {
+      searchQ = e.target.value;
+      renderThemes();
+    });
+
+    renderCategoryBar();
+    renderThemes();
+  </script>
+</body>
+</html>

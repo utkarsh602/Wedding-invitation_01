@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation — ShubhInvite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poiret+One&family=Yeseva+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { min-height: 100vh; }
+    .guest-top-bar {
+      position: sticky; top: 0; z-index: 90;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 16px; background: rgba(24, 16, 18, 0.92); backdrop-filter: blur(8px);
+      color: #FDF9F3; font-size: 12px; border-bottom: 1px solid rgba(231, 202, 132, 0.3);
+    }
+    .invite-shell {
+      max-width: 680px; margin: 0 auto; min-height: 100vh; position: relative;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.28); overflow: hidden;
+    }
+    .full-gate { position: fixed; inset: 0; z-index: 200; display: flex; }
+    .full-gate .gate-door { width: 50%; height: 100%; }
+    .invite-section { padding: 48px 24px; text-align: center; position: relative; }
+    .invite-card-box {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(197,155,67,0.45);
+      border-radius: 20px; padding: 22px; margin: 16px auto; max-width: 560px;
+    }
+    .light-surface .invite-card-box { background: #FFFFFF; box-shadow: 0 10px 26px rgba(0,0,0,0.06); }
+    .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 420px; margin: 18px auto 0; }
+    .cd-tile { padding: 12px 6px; border-radius: 14px; border: 1px solid rgba(197,155,67,0.45); background: rgba(0,0,0,0.16); }
+    .light-surface .cd-tile { background: #fff; }
+    .cd-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; line-height: 1; }
+    .cd-lbl { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.8; margin-top: 4px; }
+    .wish-item {
+      text-align: left; padding: 14px 16px; border-radius: 14px; margin-bottom: 10px;
+      border: 1px solid rgba(197,155,67,0.32); background: rgba(255,255,255,0.88); color: #1E1A18;
+    }
+  </style>
+</head>
+<body>
+  <div class="guest-top-bar">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <a href="templates.html" style="color:#E7CA84; text-decoration:none; font-weight:700;">&larr; All 50 Themes</a>
+      <span id="guestThemeBadge" style="opacity:0.85;">Royal Jaipur Palace</span>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" id="musicToggleBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.25);">&#127925; Music Off</button>
+      <a id="customizeThisLink" href="builder.html" class="btn btn-sm btn-gold">Customize &amp; PDF &rarr;</a>
+    </div>
+  </div>
+
+  <div class="full-gate" id="guestGate">
+    <div class="gate-door gate-left" id="gateLeft"></div>
+    <div class="gate-door gate-right" id="gateRight"></div>
+    <button type="button" class="gate-seal" id="openGuestGateBtn">
+      <div class="wax-ring gold-foil" style="width:120px; height:120px;">
+        <div class="wax-inner" id="gateSealInner">
+          <span class="font-serif" id="gateMonogram" style="font-size:34px; font-weight:700;">A&amp;V</span>
+          <span style="font-size:10px; letter-spacing:0.22em; text-transform:uppercase;">Tap to Open</span>
+        </div>
+      </div>
+      <span style="background:rgba(0,0,0,0.55); color:#E7CA84; font-size:12px; padding:6px 16px; border-radius:99px; border:1px solid rgba(231,202,132,0.45);">&#10024; You Are Cordially Invited</span>
+    </button>
+  </div>
+
+  <main class="invite-shell" id="inviteShell">
+    <section class="invite-section" id="secHero">
+      <p id="gBlessing" style="font-size:12px; letter-spacing:0.2em; text-transform:uppercase; font-weight:700; margin:0 0 14px;"></p>
+      <div id="gPhotoWrap" style="margin:12px auto 18px;"></div>
+      <p id="gHostLine" style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.86; max-width:460px; margin:0 auto 8px;"></p>
+      <p id="gInviteLine" class="font-serif" style="font-style:italic; font-size:19px; margin:0 0 10px;"></p>
+      <h1 id="gCoupleNames" class="font-serif" style="font-size:clamp(42px,8vw,62px); line-height:1.05; margin:0 0 18px;"></h1>
+
+      <div class="invite-card-box" style="max-width:410px;">
+        <div style="display:flex; justify-content:space-between; font-size:11px; text-transform:uppercase; letter-spacing:0.14em; margin-bottom:8px;">
+          <span>&#10024; Scratch to Reveal Save-The-Date</span>
+          <button type="button" id="revealInstantBtn" style="background:none; border:none; color:inherit; text-decoration:underline; cursor:pointer; font-size:11px;">Reveal</button>
+        </div>
+        <div class="scratch-box" style="height:96px;">
+          <span style="font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:#9B7527; font-weight:700;">We&rsquo;re Getting Married!</span>
+          <strong id="gDateScratch" class="font-serif" style="font-size:24px;"></strong>
+          <span id="gTimeScratch" style="font-size:11px; opacity:0.78;"></span>
+          <canvas id="guestScratchCanvas" class="scratch-canvas"></canvas>
+        </div>
+      </div>
+
+      <div class="cd-grid">
+        <div class="cd-tile"><div class="cd-num" id="gDays">0</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-tile"><div class="cd-num" id="gHrs">0</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-tile"><div class="cd-num" id="gMins">0</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-tile"><div class="cd-num" id="gSecs">0</div><div class="cd-lbl">Secs</div></div>
+      </div>
+    </section>
+
+    <section class="invite-section light-surface" id="secStory">
+      <div style="font-size:11px; letter-spacing:0.24em; text-transform:uppercase; font-weight:700; color:var(--gold-dark);">With Blessings From</div>
+      <h2 class="font-serif" style="font-size:36px; margin:6px 0 18px;">Our Families &amp; Story</h2>
+      <div class="grid-2" style="max-width:560px; margin:0 auto 24px;">
+        <div class="invite-card-box" style="margin:0;">
+          <strong id="gBrideFull" class="font-serif" style="font-size:22px; display:block; color:var(--maroon);"></strong>
+          <p id="gBrideParents" style="font-size:13px; margin:6px 0 0; opacity:0.82;"></p>
+        </div>
+        <div class="invite-card-box" style="margin:0;">
+          <strong id="gGroomFull" class="font-serif" style="font-size:22px; display:block; color:var(--maroon);"></strong>
+          <p id="gGroomParents" style="font-size:13px; margin:6px 0 0; opacity:0.82;"></p>
+        </div>
+      </div>
+      <div id="gStoryList" style="max-width:560px; margin:0 auto; text-align:left;"></div>
+    </section>
+
+    <section class="invite-section" id="secEvents">
+      <div style="font-size:11px; letter-spacing:0.24em; text-transform:uppercase; font-weight:700;">The Celebrations</div>
+      <h2 class="font-serif" style="font-size:38px; margin:6px 0 20px;">Wedding Programme</h2>
+      <div id="gEventsList" style="max-width:560px; margin:0 auto;"></div>
+    </section>
+
+    <section class="invite-section light-surface" id="secRsvp">
+      <div style="font-size:11px; letter-spacing:0.24em; text-transform:uppercase; font-weight:700; color:var(--gold-dark);">Kindly Respond</div>
+      <h2 class="font-serif" style="font-size:38px; margin:6px 0 8px;">RSVP Your Presence</h2>
+      <p style="font-size:13.5px; opacity:0.8; margin:0 0 20px;">Your response syncs directly to the host&rsquo;s RSVP Dashboard.</p>
+
+      <form id="guestRsvpForm" class="invite-card-box" style="text-align:left;">
+        <div class="form-row">
+          <div class="form-group"><label for="rName">Your Full Name *</label><input id="rName" type="text" required placeholder="e.g., Priya &amp; Rahul" /></div>
+          <div class="form-group"><label for="rPhone">WhatsApp / Phone *</label><input id="rPhone" type="tel" required placeholder="+91 98..." /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rStatus">Will you attend?</label>
+            <select id="rStatus"><option value="Attending">Joyfully Attending</option><option value="Declined">Regretfully Unable to Attend</option></select>
+          </div>
+          <div class="form-group"><label for="rGuests">Number of Guests</label><input id="rGuests" type="number" min="0" max="15" value="2" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rMeal">Meal Preference</label>
+            <select id="rMeal"><option>Vegetarian</option><option>Jain</option><option>Non-Vegetarian</option></select>
+          </div>
+          <div class="form-group"><label for="rEvents">Functions Attending</label><input id="rEvents" type="text" value="All Functions" /></div>
+        </div>
+        <button type="submit" class="btn btn-maroon" style="width:100%; padding:12px;">Confirm RSVP &rarr;</button>
+      </form>
+    </section>
+
+    <section class="invite-section" id="secWishes">
+      <div style="font-size:11px; letter-spacing:0.24em; text-transform:uppercase; font-weight:700;">Blessings &amp; Love</div>
+      <h2 class="font-serif" style="font-size:38px; margin:6px 0 18px;">Wishes Wall</h2>
+
+      <form id="guestWishForm" class="invite-card-box" style="text-align:left; margin-bottom:22px;">
+        <div class="form-group"><label for="wName" style="color:inherit;">Your Name *</label><input id="wName" type="text" required placeholder="e.g., Sharma Family" /></div>
+        <div class="form-group"><label for="wMsg" style="color:inherit;">Leave a Blessing *</label><textarea id="wMsg" rows="3" required placeholder="Write a warm wish for the couple..."></textarea></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Post to Wishes Wall &#10024;</button>
+      </form>
+
+      <div id="gWishesList" style="max-width:560px; margin:0 auto 24px;"></div>
+
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="shareWaBtn" class="btn btn-gold">&#128242; Share on WhatsApp</button>
+        <a href="dashboard.html" class="btn">View Host Dashboard</a>
+      </div>
+      <p id="gHashtagFooter" style="margin-top:20px; font-weight:700; letter-spacing:0.15em; font-size:13px;"></p>
+    </section>
+  </main>
+
+  <script src="themes-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    var data = ShubhStore.getData();
+    var themeSlug = ShubhApp.getQueryParam("theme") || data.selectedTheme || "01-royal-jaipur-palace";
+    var theme = ShubhStore.getThemeBySlug(themeSlug);
+
+    document.title = data.brideName + " & " + data.groomName + " — Wedding Invitation";
+    document.getElementById("guestThemeBadge").textContent = theme.name;
+    document.getElementById("customizeThisLink").href = "builder.html?theme=" + theme.slug;
+
+    document.getElementById("gateLeft").style.background = theme.bg2;
+    document.getElementById("gateRight").style.background = theme.bg2;
+    document.getElementById("gateSealInner").style.background = theme.bg1;
+    document.getElementById("gateMonogram").textContent = (data.brideName || "A")[0] + "&" + (data.groomName || "V")[0];
+
+    var coverInk = theme.isDarkCover ? theme.inkLight : theme.inkDark;
+    var secHero = document.getElementById("secHero");
+    secHero.style.background = "linear-gradient(160deg," + theme.bg1 + "," + theme.bg2 + ")";
+    secHero.style.color = coverInk;
+
+    var secStory = document.getElementById("secStory");
+    secStory.style.background = theme.innerBg;
+    secStory.style.color = theme.isDarkInner ? theme.inkLight : theme.inkDark;
+
+    var secEvents = document.getElementById("secEvents");
+    secEvents.style.background = theme.rsvpBg;
+    secEvents.style.color = theme.isDarkRsvp ? theme.inkLight : theme.inkDark;
+
+    var secRsvp = document.getElementById("secRsvp");
+    secRsvp.style.background = "#FDF9F3";
+    secRsvp.style.color = "#1E1A18";
+
+    var secWishes = document.getElementById("secWishes");
+    secWishes.style.background = "linear-gradient(180deg," + theme.bg1 + "," + theme.bg2 + ")";
+    secWishes.style.color = coverInk;
+
+    document.getElementById("gBlessing").textContent = (data.blessing && data.blessing !== window.SHUBH_DEFAULT_DATA.blessing) ? data.blessing : theme.blessing;
+    document.getElementById("gHostLine").textContent = data.hostLine;
+    document.getElementById("gInviteLine").textContent = data.inviteLine;
+    document.getElementById("gCoupleNames").innerHTML = ShubhApp.escapeHtml(data.brideName) + ' <span style="font-style:italic; color:' + theme.accent + ';">&amp;</span> ' + ShubhApp.escapeHtml(data.groomName);
+    document.getElementById("gDateScratch").textContent = data.weddingDate;
+    document.getElementById("gTimeScratch").textContent = data.weddingTime + " • " + data.venueName;
+    document.getElementById("gBrideFull").textContent = data.brideName + " " + data.brideSurname;
+    document.getElementById("gBrideParents").textContent = data.brideParents;
+    document.getElementById("gGroomFull").textContent = data.groomName + " " + data.groomSurname;
+    document.getElementById("gGroomParents").textContent = data.groomParents;
+    document.getElementById("gHashtagFooter").textContent = data.hashtag + "  •  Made with ShubhInvite";
+
+    var photoWrap = document.getElementById("gPhotoWrap");
+    if (data.photoDataUrl) {
+      photoWrap.innerHTML = '<div class="card-photo-inner shape-' + (data.photoShape || "arch") + '" style="width:150px; height:180px; --card-accent:' + theme.accent + ';"><img src="' + data.photoDataUrl + '" style="object-position:50% ' + (data.photoPosY || 35) + '%; transform:scale(' + ((data.photoZoom || 100) / 100).toFixed(2) + ');" /></div>';
+    }
+
+    document.getElementById("gStoryList").innerHTML = (data.story || []).map(function (st) {
+      return '<div class="invite-card-box" style="margin:0 0 12px; display:flex; gap:14px; align-items:flex-start;">' +
+        '<div style="background:' + theme.accent + '; color:#fff; font-weight:700; font-size:12px; padding:5px 10px; border-radius:99px; flex-shrink:0;">' + ShubhApp.escapeHtml(st.year) + '</div>' +
+        '<div><strong class="font-serif" style="font-size:20px; color:var(--maroon);">' + ShubhApp.escapeHtml(st.title) + '</strong><p style="margin:4px 0 0; font-size:13px; color:#4A423F;">' + ShubhApp.escapeHtml(st.desc) + '</p></div></div>';
+    }).join("");
+
+    document.getElementById("gEventsList").innerHTML = (data.events || []).map(function (ev) {
+      var mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ev.venue + " " + data.city);
+      var calUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(data.brideName + " & " + data.groomName + " - " + ev.name) + "&location=" + encodeURIComponent(ev.venue);
+      return '<div class="invite-card-box" style="text-align:left;">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">' +
+          '<strong class="font-serif" style="font-size:24px; color:' + (theme.isDarkRsvp ? theme.accentLight : theme.accent) + ';">' + ShubhApp.escapeHtml(ev.name) + '</strong>' +
+          '<span style="font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:99px; border:1px solid ' + theme.accent + ';">' + ShubhApp.escapeHtml(ev.date) + '</span>' +
+        '</div>' +
+        '<div style="font-size:13.5px; opacity:0.9;">&#128339; ' + ShubhApp.escapeHtml(ev.time) + ' &nbsp;&bull;&nbsp; &#128205; ' + ShubhApp.escapeHtml(ev.venue) + '</div>' +
+        (ev.attire ? '<div style="font-size:12.5px; font-style:italic; opacity:0.85; margin-top:4px;">Dress Code: ' + ShubhApp.escapeHtml(ev.attire) + '</div>' : '') +
+        '<div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">' +
+          '<a href="' + mapUrl + '" target="_blank" class="btn btn-sm btn-gold">Get Directions &#8599;</a>' +
+          '<a href="' + calUrl + '" target="_blank" class="btn btn-sm">Add to Calendar</a>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    document.getElementById("openGuestGateBtn").addEventListener("click", function () {
+      document.getElementById("guestGate").classList.add("gate-open");
+      setTimeout(function () { document.getElementById("guestGate").style.display = "none"; }, 900);
+    });
+
+    function initGuestScratch() {
+      var cv = document.getElementById("guestScratchCanvas");
+      var ctx = cv.getContext("2d");
+      cv.width = cv.offsetWidth || 340;
+      cv.height = cv.offsetHeight || 96;
+      var g = ctx.createLinearGradient(0, 0, cv.width, cv.height);
+      g.addColorStop(0, "#B68B32"); g.addColorStop(0.5, "#E7CA84"); g.addColorStop(1, "#A67B25");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = "#3D0A17";
+      ctx.font = "700 12px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("SCRATCH HERE TO REVEAL DATE", cv.width / 2, cv.height / 2);
+      var down = false;
+      function erase(e) {
+        if (!down) return;
+        var rect = cv.getBoundingClientRect();
+        var cx = e.touches ? e.touches[0].clientX : e.clientX;
+        var cy = e.touches ? e.touches[0].clientY : e.clientY;
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc((cx - rect.left) * (cv.width / rect.width), (cy - rect.top) * (cv.height / rect.height), 20, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      cv.onmousedown = function (e) { down = true; erase(e); };
+      cv.onmousemove = erase;
+      window.addEventListener("mouseup", function () { down = false; });
+      cv.ontouchstart = function (e) { down = true; erase(e); };
+      cv.ontouchmove = function (e) { e.preventDefault(); erase(e); };
+      cv.ontouchend = function () { down = false; };
+    }
+    setTimeout(initGuestScratch, 120);
+    document.getElementById("revealInstantBtn").addEventListener("click", function () {
+      document.getElementById("guestScratchCanvas").style.display = "none";
+    });
+
+    var targetTs = new Date(data.weddingDateISO || "2027-02-14T19:30:00").getTime();
+    function tickGuestCd() {
+      var diff = Math.max(0, targetTs - Date.now());
+      document.getElementById("gDays").textContent = Math.floor(diff / 86400000);
+      document.getElementById("gHrs").textContent = Math.floor((diff / 3600000) % 24);
+      document.getElementById("gMins").textContent = Math.floor((diff / 60000) % 60);
+      document.getElementById("gSecs").textContent = Math.floor((diff / 1000) % 60);
+    }
+    tickGuestCd(); setInterval(tickGuestCd, 1000);
+
+    document.getElementById("guestRsvpForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      ShubhStore.addRsvp({
+        name: document.getElementById("rName").value.trim(),
+        phone: document.getElementById("rPhone").value.trim(),
+        status: document.getElementById("rStatus").value,
+        guests: Number(document.getElementById("rGuests").value || 0),
+        meal: document.getElementById("rMeal").value,
+        events: document.getElementById("rEvents").value.trim()
+      });
+      e.target.reset();
+      ShubhApp.showToast("Thank you! Your RSVP has been saved to the Host Dashboard.");
+    });
+
+    function renderWishes() {
+      var list = ShubhStore.getWishes().filter(function (w) { return w.approved !== false; });
+      document.getElementById("gWishesList").innerHTML = list.map(function (w) {
+        return '<div class="wish-item"><div style="display:flex; justify-content:space-between; margin-bottom:4px;"><strong style="color:var(--maroon);">' + ShubhApp.escapeHtml(w.name) + '</strong><span style="font-size:11px; color:#78716C;">' + ShubhApp.escapeHtml(w.time) + '</span></div><p style="margin:0; font-size:13.5px;">' + ShubhApp.escapeHtml(w.message) + '</p></div>';
+      }).join("");
+    }
+    renderWishes();
+
+    document.getElementById("guestWishForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      ShubhStore.addWish(document.getElementById("wName").value.trim(), document.getElementById("wMsg").value.trim());
+      e.target.reset();
+      renderWishes();
+      ShubhApp.showToast("Your blessing has been posted to the Wishes Wall!");
+    });
+
+    var audioCtx = null, chimeTimer = null, musicOn = false;
+    var notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
+    document.getElementById("musicToggleBtn").addEventListener("click", function () {
+      musicOn = !musicOn;
+      this.innerHTML = musicOn ? "&#127925; Music On" : "&#127925; Music Off";
+      if (musicOn) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        var idx = 0;
+        chimeTimer = setInterval(function () {
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = notes[idx % notes.length];
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.4);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + 1.45);
+          idx++;
+        }, 1200);
+      } else {
+        clearInterval(chimeTimer);
+      }
+    });
+
+    document.getElementById("shareWaBtn").addEventListener("click", function () {
+      var msg = "You are cordially invited to the wedding of " + data.brideName + " & " + data.groomName + " on " + data.weddingDate + " at " + data.venueName + "! Open invitation: " + window.location.href;
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+    });
+  </script>
+</body>
+</html>

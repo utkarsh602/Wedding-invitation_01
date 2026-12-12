@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host RSVP &amp; Wishes Dashboard — ShubhInvite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poiret+One&family=Yeseva+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="sitePromoMount"></div>
+  <div id="siteHeaderMount"></div>
+
+  <section class="section mandala-bg" style="padding:36px 0 24px; border-bottom:1px solid rgba(197,155,67,0.22);">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+      <div>
+        <span class="pill-badge">Host Workspace</span>
+        <h1 class="font-serif" id="dashTitle" style="font-size:clamp(30px,4vw,44px); color:var(--maroon); margin:8px 0 4px;">Ananya &amp; Vikramaditya</h1>
+        <p style="margin:0; font-size:13.5px; color:var(--ink-muted);">Manage live RSVPs, moderate guest wishes, export guest lists to CSV, and view unlocked orders.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="invitation.html" class="btn">Open Guest Webpage &#8599;</a>
+        <a href="builder.html" class="btn btn-maroon">Edit Card &amp; PDF</a>
+        <button type="button" id="exportCsvBtn" class="btn btn-gold">&#11015; Export RSVPs (CSV)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:28px;">
+    <div class="container">
+      <!-- KPI Stats -->
+      <div class="grid-4" style="margin-bottom:28px;">
+        <div class="card"><div style="font-size:12px; color:var(--ink-muted); font-weight:700;">TOTAL RESPONSES</div><div id="statResponses" class="font-serif" style="font-size:38px; font-weight:700; color:var(--maroon);">0</div></div>
+        <div class="card"><div style="font-size:12px; color:var(--ink-muted); font-weight:700;">CONFIRMED GUESTS</div><div id="statGuests" class="font-serif" style="font-size:38px; font-weight:700; color:#166534;">0</div></div>
+        <div class="card"><div style="font-size:12px; color:var(--ink-muted); font-weight:700;">DECLINED</div><div id="statDeclined" class="font-serif" style="font-size:38px; font-weight:700; color:#991B1B;">0</div></div>
+        <div class="card"><div style="font-size:12px; color:var(--ink-muted); font-weight:700;">WISHES POSTED</div><div id="statWishes" class="font-serif" style="font-size:38px; font-weight:700; color:var(--gold-dark);">0</div></div>
+      </div>
+
+      <!-- RSVP Table -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 class="font-serif" style="font-size:30px; color:var(--maroon); margin:0;">Guest RSVP Tracker</h2>
+        <input id="rsvpSearch" type="text" placeholder="Search guest name or phone..." style="max-width:280px; background:#fff;" />
+      </div>
+      <div class="table-wrap" style="margin-bottom:38px;">
+        <table>
+          <thead>
+            <tr><th>Guest Name</th><th>Phone</th><th>Status</th><th>Headcount</th><th>Meal</th><th>Functions</th><th>Action</th></tr>
+          </thead>
+          <tbody id="rsvpTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Wishes Moderation & Orders -->
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-bottom:14px;">Wishes Wall Moderation</h3>
+          <div id="dashWishesList"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:14px;">Unlocked Plans &amp; Orders</h3>
+          <div id="dashOrdersList"></div>
+          <div style="margin-top:16px;"><a href="pricing.html" class="btn btn-sm btn-gold">Upgrade / Unlock All 50 Themes &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="themes-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    ShubhApp.mountChrome("dashboard");
+
+    var data = ShubhStore.getData();
+    document.getElementById("dashTitle").textContent = data.brideName + " & " + data.groomName + " — Dashboard";
+
+    var rsvpFilter = "";
+
+    function renderDashboard() {
+      var rsvps = ShubhStore.getRsvps();
+      var wishes = ShubhStore.getWishes();
+      var unlock = ShubhStore.getUnlock();
+
+      var attendingGuests = 0, declinedCount = 0;
+      rsvps.forEach(function (r) {
+        if (r.status === "Attending") attendingGuests += Number(r.guests || 0);
+        else declinedCount++;
+      });
+
+      document.getElementById("statResponses").textContent = rsvps.length;
+      document.getElementById("statGuests").textContent = attendingGuests;
+      document.getElementById("statDeclined").textContent = declinedCount;
+      document.getElementById("statWishes").textContent = wishes.length;
+
+      var q = rsvpFilter.trim().toLowerCase();
+      var filtered = rsvps.filter(function (r) {
+        return !q || (r.name + " " + r.phone + " " + r.meal).toLowerCase().indexOf(q) !== -1;
+      });
+
+      document.getElementById("rsvpTableBody").innerHTML = filtered.map(function (r) {
+        var badgeStyle = r.status === "Attending"
+          ? "background:#DCFCE7; color:#166534;"
+          : "background:#FEE2E2; color:#991B1B;";
+        return '<tr>' +
+          '<td><strong>' + ShubhApp.escapeHtml(r.name) + '</strong></td>' +
+          '<td>' + ShubhApp.escapeHtml(r.phone) + '</td>' +
+          '<td><span style="' + badgeStyle + ' padding:3px 9px; border-radius:99px; font-size:11.5px; font-weight:700;">' + ShubhApp.escapeHtml(r.status) + '</span></td>' +
+          '<td>' + ShubhApp.escapeHtml(r.guests) + '</td>' +
+          '<td>' + ShubhApp.escapeHtml(r.meal) + '</td>' +
+          '<td>' + ShubhApp.escapeHtml(r.events) + '</td>' +
+          '<td><button type="button" class="btn btn-sm" data-del-rsvp="' + r.id + '">Remove</button></td>' +
+        '</tr>';
+      }).join("");
+
+      document.querySelectorAll("[data-del-rsvp]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-del-rsvp");
+          var next = ShubhStore.getRsvps().filter(function (x) { return x.id !== id; });
+          ShubhStore.saveRsvps(next);
+          renderDashboard();
+          ShubhApp.showToast("RSVP entry removed");
+        });
+      });
+
+      document.getElementById("dashWishesList").innerHTML = wishes.map(function (w) {
+        var vis = w.approved !== false;
+        return '<div style="padding:12px; border:1px solid rgba(197,155,67,0.3); border-radius:12px; margin-bottom:10px; background:var(--ivory);">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">' +
+            '<strong style="color:var(--maroon);">' + ShubhApp.escapeHtml(w.name) + '</strong>' +
+            '<div style="display:flex; gap:6px;">' +
+              '<button type="button" class="btn btn-sm" data-toggle-wish="' + w.id + '">' + (vis ? 'Hide' : 'Show') + '</button>' +
+              '<button type="button" class="btn btn-sm" data-del-wish="' + w.id + '">&times;</button>' +
+            '</div>' +
+          '</div>' +
+          '<p style="margin:0; font-size:13px; color:var(--ink-muted); opacity:' + (vis ? '1' : '0.45') + ';">' + ShubhApp.escapeHtml(w.message) + '</p>' +
+        '</div>';
+      }).join("");
+
+      document.querySelectorAll("[data-toggle-wish]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-toggle-wish");
+          var list = ShubhStore.getWishes().map(function (w) {
+            if (w.id === id) w.approved = (w.approved === false);
+            return w;
+          });
+          ShubhStore.saveWishes(list);
+          renderDashboard();
+        });
+      });
+
+      document.querySelectorAll("[data-del-wish]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-del-wish");
+          ShubhStore.saveWishes(ShubhStore.getWishes().filter(function (w) { return w.id !== id; }));
+          renderDashboard();
+        });
+      });
+
+      var ordersBox = document.getElementById("dashOrdersList");
+      var orders = unlock.orders || [];
+      if (!orders.length) {
+        ordersBox.innerHTML = '<p style="font-size:13.5px; color:var(--ink-muted);">You are currently in Preview Mode. Unlock any theme on the Pricing page (use code <strong>FREE100</strong> for free testing).</p>';
+      } else {
+        ordersBox.innerHTML = orders.map(function (o) {
+          return '<div style="padding:11px 13px; border:1px solid #86EFAC; background:#F0FDF4; border-radius:12px; margin-bottom:8px; font-size:13px;">' +
+            '<strong>' + ShubhApp.escapeHtml(o.id) + '</strong> &bull; Plan: ' + ShubhApp.escapeHtml(o.plan) + ' &bull; <strong>&#8377;' + ShubhApp.escapeHtml(o.amount) + '</strong>' +
+            '<div style="font-size:11.5px; color:#166534; margin-top:2px;">Theme: ' + ShubhApp.escapeHtml(o.theme) + ' &bull; ' + ShubhApp.escapeHtml(o.date) + '</div>' +
+          '</div>';
+        }).join("");
+      }
+    }
+
+    document.getElementById("rsvpSearch").addEventListener("input", function (e) {
+      rsvpFilter = e.target.value;
+      renderDashboard();
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", function () {
+      var rows = [["Name", "Phone", "Status", "Guests", "Meal", "Functions"]];
+      ShubhStore.getRsvps().forEach(function (r) {
+        rows.push([r.name, r.phone, r.status, r.guests, r.meal, r.events]);
+      });
+      var csv = rows.map(function (row) {
+        return row.map(function (cell) { return '"' + String(cell || "").replace(/"/g, '""') + '"'; }).join(",");
+      }).join("\n");
+      var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "wedding-rsvp-guest-list.csv";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      ShubhApp.showToast("Guest list exported as CSV!");
+    });
+
+    renderDashboard();
+  </script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShubhInvite — Digital Wedding Invitations for Indian Weddings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poiret+One&family=Yeseva+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="sitePromoMount"></div>
+  <div id="siteHeaderMount"></div>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section mandala-bg">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="pill-badge"><span class="pulse-dot"></span> Live in 2 Minutes &bull; Made for Indian Weddings</div>
+          <h1 class="hero-h1">Indian Wedding Invitations, <em class="gold-text">Made Effortless.</em></h1>
+          <p class="hero-sub">
+            Shaadi, engagement, mehendi, haldi, sangeet and reception &mdash; one royal link for all of it. Mobile-first luxury themes, palace gate opening, scratch-to-reveal dates, live RSVP tracking, plus a matching <strong>9:16 Invitation Video &amp; 3-Page A5 PDF</strong> included.
+          </p>
+          <div class="hero-ctas">
+            <a href="builder.html" class="btn btn-lg btn-maroon">Create Free Invitation &rarr;</a>
+            <a href="templates.html" class="btn btn-lg">Explore 50 Themes</a>
+          </div>
+          <div class="trust-row">
+            <span><span class="trust-check">&#10003;</span> No credit card needed</span>
+            <span><span class="trust-check">&#10003;</span> Free preview before paying</span>
+            <span><span class="trust-check">&#10003;</span> 3-in-1: Website + Video + PDF</span>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Smartphone Preview -->
+        <div class="phone-stage">
+          <div class="phone-glow"></div>
+          <div class="phone-bezel">
+            <div class="phone-notch"></div>
+            <div class="phone-screen" id="heroPhoneScreen">
+              <div class="gate-overlay" id="heroGate">
+                <div class="gate-door gate-left"></div>
+                <div class="gate-door gate-right"></div>
+                <button type="button" class="gate-seal" id="openGateBtn">
+                  <div class="wax-ring gold-foil">
+                    <div class="wax-inner">
+                      <span class="font-serif" style="font-size:26px; font-weight:700;">A&amp;V</span>
+                      <span style="font-size:8.5px; letter-spacing:0.2em; text-transform:uppercase;">Tap to Open</span>
+                    </div>
+                  </div>
+                  <span style="background:rgba(0,0,0,0.45); color:#E7CA84; font-size:11px; padding:4px 12px; border-radius:99px; border:1px solid rgba(231,202,132,0.4);">&#10024; Royal Palace Invite</span>
+                </button>
+              </div>
+
+              <button type="button" id="replayGateBtn" style="display:none; position:absolute; top:28px; right:12px; z-index:12; background:rgba(0,0,0,0.4); color:#fff; border:1px solid rgba(255,255,255,0.25); border-radius:99px; font-size:10px; padding:4px 9px; cursor:pointer;">&#8635; Gate</button>
+
+              <div class="phone-scroll" id="heroPhoneContent">
+                <p style="font-size:9.5px; letter-spacing:0.2em; text-transform:uppercase; opacity:0.85; margin:0 0 4px;">|| Shri Ganeshaya Namah ||</p>
+                <h2 class="font-serif" style="font-size:30px; margin:0 0 4px; color:#F6E0A5;">Ananya <span style="font-style:italic;">&amp;</span> Vikram</h2>
+                <p style="font-size:11px; opacity:0.85; margin:0 0 14px;">Request the honour of your presence in Hyderabad</p>
+
+                <div style="background:rgba(255,255,255,0.1); border:1px solid rgba(231,202,132,0.4); border-radius:16px; padding:10px; margin-bottom:14px;">
+                  <div style="display:flex; justify-content:space-between; font-size:9.5px; color:#F6E0A5; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:6px;">
+                    <span>&#10024; Scratch to Reveal Date</span>
+                    <button type="button" id="resetScratchBtn" style="background:none; border:none; color:#F6E0A5; font-size:10px; cursor:pointer;">&#8635; Reset</button>
+                  </div>
+                  <div class="scratch-box">
+                    <span style="font-size:9px; text-transform:uppercase; letter-spacing:0.18em; color:#9B7527; font-weight:700;">Save The Date</span>
+                    <strong class="font-serif" style="font-size:21px;">12 December 2026</strong>
+                    <span style="font-size:10px; opacity:0.75;">Taj Falaknuma Palace</span>
+                    <canvas id="heroScratchCanvas" class="scratch-canvas"></canvas>
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:14px;">
+                  <div style="background:rgba(0,0,0,0.22); border-radius:10px; padding:7px 4px;"><div id="cdDays" class="font-serif" style="font-size:19px; font-weight:700; color:#F6E0A5;">48</div><div style="font-size:8.5px; opacity:0.75;">DAYS</div></div>
+                  <div style="background:rgba(0,0,0,0.22); border-radius:10px; padding:7px 4px;"><div id="cdHrs" class="font-serif" style="font-size:19px; font-weight:700; color:#F6E0A5;">14</div><div style="font-size:8.5px; opacity:0.75;">HRS</div></div>
+                  <div style="background:rgba(0,0,0,0.22); border-radius:10px; padding:7px 4px;"><div id="cdMins" class="font-serif" style="font-size:19px; font-weight:700; color:#F6E0A5;">32</div><div style="font-size:8.5px; opacity:0.75;">MINS</div></div>
+                  <div style="background:rgba(0,0,0,0.22); border-radius:10px; padding:7px 4px;"><div id="cdSecs" class="font-serif" style="font-size:19px; font-weight:700; color:#F6E0A5;">19</div><div style="font-size:8.5px; opacity:0.75;">SECS</div></div>
+                </div>
+
+                <div style="background:rgba(255,255,255,0.08); border-radius:14px; padding:10px; text-align:left; font-size:11px; margin-bottom:12px;">
+                  <div style="color:#F6E0A5; font-weight:700; margin-bottom:4px;">Ceremonies</div>
+                  <div>&#10022; Mehendi &amp; Haldi &mdash; 11 Dec, 11 AM</div>
+                  <div>&#10022; Sangeet Gala &mdash; 11 Dec, 7:30 PM</div>
+                  <div>&#10022; Wedding Pheras &mdash; 12 Dec, 6:30 PM</div>
+                </div>
+
+                <a href="invitation.html" class="btn btn-sm btn-gold" style="width:100%;">Open Full Live Webpage &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px; margin-top:14px; z-index:2;">
+            <span style="font-size:11px; font-weight:700; color:var(--maroon);">Switch Preview:</span>
+            <button type="button" class="swatch-dot" data-hero-theme="01-navy-gold-mandala" style="width:22px;height:22px;background:#5A1224;cursor:pointer;" title="Royal Jaipur"></button>
+            <button type="button" class="swatch-dot" data-hero-theme="02-obsidian-vintage-foil" style="width:22px;height:22px;background:#0D3B2E;cursor:pointer;" title="Tirumala Temple"></button>
+            <button type="button" class="swatch-dot" data-hero-theme="03-udaipur-palace-peacock" style="width:22px;height:22px;background:#16294B;cursor:pointer;" title="Anand Karaj"></button>
+            <button type="button" class="swatch-dot" data-hero-theme="05-fairylight-peach-arch" style="width:22px;height:22px;background:#172242;cursor:pointer;" title="Midnight Celestial"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFINITE MARQUEE -->
+  <div class="marquee-band">
+    <div class="marquee-track">
+      <span>&#9670; WEDDING INVITATION</span><span>&#9670; ENGAGEMENT</span><span>&#9670; MEHENDI &amp; HALDI</span>
+      <span>&#9670; SANGEET NIGHT</span><span>&#9670; RECEPTION</span><span>&#9670; ANAND KARAJ</span>
+      <span>&#9670; NIKAAH &amp; WALIMA</span><span>&#9670; SCRATCH REVEAL</span><span>&#9670; RSVP TRACKING</span>
+      <span>&#9670; WISHES WALL</span><span>&#9670; 3-PAGE A5 PDF</span><span>&#9670; 9:16 REEL VIDEO</span>
+      <span>&#9670; WEDDING INVITATION</span><span>&#9670; ENGAGEMENT</span><span>&#9670; MEHENDI &amp; HALDI</span>
+      <span>&#9670; SANGEET NIGHT</span><span>&#9670; RECEPTION</span><span>&#9670; ANAND KARAJ</span>
+    </div>
+  </div>
+
+  <!-- 3-IN-1 SHOWCASE -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill-badge">One Editor &bull; Three Formats</span>
+        <h2>Send Every Guest Whichever Suits Them</h2>
+        <p>Build your wedding invite once in our Live Studio and export a live interactive webpage, a WhatsApp-ready video reel, and a crisp 3-page A5 PDF.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">&#127760;</div>
+          <h3>1. Interactive Wedding Website</h3>
+          <p>A full mobile-first webpage with double palace gate animation, scratch-to-reveal date card, multi-day itinerary, Google Maps directions, background music, RSVP form, and public wishes wall.</p>
+          <div style="margin-top:16px;"><a href="invitation.html" class="btn btn-sm">See Live Guest Page &rarr;</a></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#127916;</div>
+          <h3>2. Animated 9:16 Video &amp; HD Photo</h3>
+          <p>Render a vertical animated wedding invitation reel and an HD PNG cover photo right in your browser &mdash; ideal for WhatsApp broadcasts, Instagram Stories, and family groups.</p>
+          <div style="margin-top:16px;"><a href="builder.html?tab=video" class="btn btn-sm">Open Video Studio &rarr;</a></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128196;</div>
+          <h3>3. Print-Ready 3-Page A5 PDF</h3>
+          <p>Generate a full-bleed 3-page A5 PDF (Cover with couple portrait, Celebration Schedule, and Family &amp; RSVP page) for elders who prefer classic PDF wedding cards.</p>
+          <div style="margin-top:16px;"><a href="builder.html" class="btn btn-sm">Generate PDF Now &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED THEMES -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill-badge">50 Handcrafted Themes</span>
+        <h2>See the Whole Page Before You Pay</h2>
+        <p>From Royal Jaipur palaces and South Indian temple borders to Anand Karaj, Nikaah, Bengali Alpana, Paithani silk, and modern minimal designs.</p>
+      </div>
+      <div class="template-grid" id="homeFeaturedGrid"></div>
+      <div style="text-align:center; margin-top:32px;">
+        <a href="templates.html" class="btn btn-lg btn-maroon">Browse All 50 Themes &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TWO SIDES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="pill-badge">Two Sides to Every Invitation</span>
+        <h2>Delight Guests. Stay Organized Effortlessly.</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">&#127873;</div>
+          <h3>A Page That Opens Like a Gift</h3>
+          <p style="margin-bottom:14px;">More memorable than a forwarded image sitting in a group chat.</p>
+          <ul style="padding-left:18px; margin:0; font-size:14px; color:var(--ink-muted); line-height:1.85;">
+            <li>Interactive Palace Gate &amp; Wax Seal opening animation</li>
+            <li>Scratch-to-reveal Save the Date card on every theme</li>
+            <li>Multi-day ceremony schedule with dress codes &amp; Google Maps</li>
+            <li>One-tap Add to Calendar &amp; WhatsApp share</li>
+            <li>Public Wishes Wall where relatives leave lasting blessings</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-icon">&#128202;</div>
+          <h3>A Live Host Dashboard That Updates Itself</h3>
+          <p style="margin-bottom:14px;">Keep every RSVP, headcount, and family blessing in one clean workspace.</p>
+          <ul style="padding-left:18px; margin:0; font-size:14px; color:var(--ink-muted); line-height:1.85;">
+            <li>Real-time RSVP tracking with guest counts &amp; meal preferences</li>
+            <li>1-click Export Guest List to Excel / CSV for your caterer</li>
+            <li>Approve, hide, or moderate Wishes Wall messages anytime</li>
+            <li>Switch between all 50 themes without re-typing your details</li>
+            <li>Transparent one-time INR pricing &mdash; zero subscriptions</li>
+          </ul>
+          <div style="margin-top:16px;"><a href="dashboard.html" class="btn btn-sm btn-maroon">Open Host Dashboard &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="section section-alt" style="text-align:center;">
+    <div class="container" style="max-width:760px;">
+      <h2 class="font-serif" style="font-size:clamp(32px,4.5vw,48px); color:var(--maroon); margin:0 0 12px;">Ready to Craft Your Royal Invitation?</h2>
+      <p style="color:var(--ink-muted); font-size:15.5px; margin:0 0 24px;">Start customizing for free with your couple photo, ceremony schedule, and live guest preview. Pay only when you are ready to remove watermarks and publish.</p>
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <a href="builder.html" class="btn btn-lg btn-maroon">Launch Live Studio &rarr;</a>
+        <a href="pricing.html" class="btn btn-lg btn-gold">See Plans (From &#8377;299)</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="themes-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    ShubhApp.mountChrome("home");
+
+    var gate = document.getElementById("heroGate");
+    var openBtn = document.getElementById("openGateBtn");
+    var replayBtn = document.getElementById("replayGateBtn");
+    openBtn.addEventListener("click", function () {
+      gate.classList.add("gate-open");
+      replayBtn.style.display = "block";
+    });
+    replayBtn.addEventListener("click", function () {
+      gate.classList.remove("gate-open");
+      replayBtn.style.display = "none";
+    });
+
+    document.querySelectorAll("[data-hero-theme]").forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        var t = ShubhStore.getThemeBySlug(dot.getAttribute("data-hero-theme"));
+        var screen = document.getElementById("heroPhoneScreen");
+        screen.style.background = "linear-gradient(160deg," + t.bg1 + "," + t.bg2 + ")";
+        ShubhApp.showToast("Previewing " + t.name);
+      });
+    });
+
+    function initScratch(canvasId) {
+      var canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      canvas.width = canvas.offsetWidth || 260;
+      canvas.height = canvas.offsetHeight || 82;
+      var grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#B68B32"); grad.addColorStop(0.5, "#E7CA84"); grad.addColorStop(1, "#A67B25");
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#3D0A17";
+      ctx.font = "700 11px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("SCRATCH GOLD FOIL TO REVEAL", canvas.width / 2, canvas.height / 2);
+
+      var drawing = false;
+      function scratchAt(e) {
+        if (!drawing) return;
+        var rect = canvas.getBoundingClientRect();
+        var clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        var clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        var x = (clientX - rect.left) * (canvas.width / rect.width);
+        var y = (clientY - rect.top) * (canvas.height / rect.height);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 16, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      canvas.onmousedown = function (e) { drawing = true; scratchAt(e); };
+      canvas.onmousemove = scratchAt;
+      window.addEventListener("mouseup", function () { drawing = false; });
+      canvas.ontouchstart = function (e) { drawing = true; scratchAt(e); };
+      canvas.ontouchmove = function (e) { e.preventDefault(); scratchAt(e); };
+      canvas.ontouchend = function () { drawing = false; };
+    }
+    setTimeout(function () { initScratch("heroScratchCanvas"); }, 120);
+    document.getElementById("resetScratchBtn").addEventListener("click", function () { initScratch("heroScratchCanvas"); });
+
+    var targetDate = new Date("2027-02-14T19:30:00").getTime();
+    function tickHeroCountdown() {
+      var diff = Math.max(0, targetDate - Date.now());
+      document.getElementById("cdDays").textContent = Math.floor(diff / 86400000);
+      document.getElementById("cdHrs").textContent = Math.floor((diff / 3600000) % 24);
+      document.getElementById("cdMins").textContent = Math.floor((diff / 60000) % 60);
+      document.getElementById("cdSecs").textContent = Math.floor((diff / 1000) % 60);
+    }
+    tickHeroCountdown();
+    setInterval(tickHeroCountdown, 1000);
+
+    var featuredSlugs = [
+      "01-navy-gold-mandala", "02-obsidian-vintage-foil", "03-udaipur-palace-peacock",
+      "04-enchanted-watercolor-meadow", "05-fairylight-peach-arch", "06-royal-jaipur-palace"
+    ];
+    var data = ShubhStore.getData();
+    var coupleTxt = ShubhApp.escapeHtml(data.brideName + " & " + data.groomName);
+    document.getElementById("homeFeaturedGrid").innerHTML = featuredSlugs.map(function (slug) {
+      var t = ShubhStore.getThemeBySlug(slug);
+      var textCol = t.isDarkCover ? t.inkLight : t.inkDark;
+      return '<article class="tpl-card">' +
+        '<div class="tpl-preview-box" style="background:linear-gradient(145deg,' + t.bg1 + ',' + t.bg2 + '); color:' + textCol + ';">' +
+          '<div class="tpl-preview-frame" style="border-color:' + t.accent + '66;"></div>' +
+          '<div class="tpl-top-meta">' +
+            '<div class="tpl-swatches"><span class="swatch-dot" style="background:' + t.bg1 + '"></span><span class="swatch-dot" style="background:' + t.accent + '"></span><span class="swatch-dot" style="background:' + t.innerBg + '"></span></div>' +
+            '<span class="tpl-cat-badge">' + ShubhApp.escapeHtml(t.category) + '</span>' +
+          '</div>' +
+          '<div class="tpl-center-showcase">' +
+            '<div style="font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:' + (t.isDarkCover ? t.accentLight : t.accent) + ';">Website + Video + PDF</div>' +
+            '<div class="tpl-mini-names">' + coupleTxt + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="tpl-body">' +
+          '<div>' +
+            '<div class="tpl-title-row"><h3 class="tpl-title">' + ShubhApp.escapeHtml(t.name) + '</h3><span class="tpl-price">&#8377;' + t.price + '</span></div>' +
+            '<div class="tpl-tags">' + t.tags.map(function (tg) { return '<span class="tpl-tag">' + ShubhApp.escapeHtml(tg) + '</span>'; }).join("") + '</div>' +
+          '</div>' +
+          '<div class="tpl-actions">' +
+            '<a href="invitation.html?theme=' + t.slug + '" class="btn">Live Demo</a>' +
+            '<a href="builder.html?theme=' + t.slug + '" class="btn btn-maroon">Customize &rarr;</a>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  </script>
+</body>
+</html>

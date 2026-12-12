@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation Pricing (INR) — ShubhInvite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poiret+One&family=Yeseva+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .pricing-card {
+      background: #fff; border: 1.5px solid rgba(197, 155, 67, 0.35); border-radius: 24px;
+      padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: var(--shadow-soft); position: relative;
+    }
+    .pricing-card.featured {
+      border-color: var(--maroon); background: linear-gradient(180deg, #FFFDF9 0%, #FDF4EB 100%);
+      box-shadow: 0 22px 46px rgba(90, 18, 36, 0.14);
+    }
+    .ribbon-tag {
+      position: absolute; top: -12px; right: 20px; background: var(--maroon); color: var(--gold-light);
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 99px;
+    }
+    .price-big { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 700; color: var(--maroon); line-height: 1; margin: 10px 0 4px; }
+    .price-list { list-style: none; padding: 0; margin: 18px 0 24px; font-size: 13.5px; color: var(--ink-muted); }
+    .price-list li { padding: 6px 0; display: flex; gap: 8px; }
+    .price-list li::before { content: "✓"; color: var(--gold-dark); font-weight: 800; }
+    .pay-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pay-tab { border: 1px solid rgba(197,155,67,0.4); background: #fff; color: var(--maroon); padding: 8px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; }
+    .pay-tab.active { background: var(--maroon); color: var(--ivory); border-color: var(--maroon); }
+  </style>
+</head>
+<body>
+  <div id="sitePromoMount"></div>
+  <div id="siteHeaderMount"></div>
+
+  <section class="section mandala-bg" style="padding:52px 0 34px; text-align:center;">
+    <div class="container" style="max-width:760px;">
+      <span class="pill-badge"><span class="pulse-dot"></span> One-Time INR Pricing &bull; Zero Subscriptions</span>
+      <h1 class="font-serif" style="font-size:clamp(36px,5vw,56px); color:var(--maroon); margin:14px 0 10px;">Simple, Transparent Pricing</h1>
+      <p style="font-size:15.5px; color:var(--ink-muted); margin:0;">Preview and customize any of our 50 themes for free. Pay once when you are ready to remove watermarks and download your PDF, HD Photo &amp; Video.</p>
+      <div id="activeUnlockBanner" style="margin-top:16px;"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:16px;">
+    <div class="container">
+      <div class="grid-3">
+        <!-- Plan 1 -->
+        <div class="pricing-card">
+          <div>
+            <span class="pill-badge" style="font-size:11px;">Single Invitation</span>
+            <div class="price-big">&#8377;299</div>
+            <div style="font-size:12.5px; color:var(--ink-muted);">One-time &bull; Live for 3 months</div>
+            <ul class="price-list">
+              <li>1 theme unlocked (watermark-free)</li>
+              <li>Interactive webpage + Palace Gate + Scratch card</li>
+              <li>3-Page A5 PDF + HD Cover Photo (PNG)</li>
+              <li>9:16 Animated Wedding Reel (WebM)</li>
+              <li>Live RSVP Tracking + Public Wishes Wall</li>
+              <li>Unlimited edits before &amp; after publishing</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-maroon" data-open-plan="single" data-price="299" style="width:100%;">Unlock Single Theme &rarr;</button>
+        </div>
+
+        <!-- Plan 2 -->
+        <div class="pricing-card featured">
+          <span class="ribbon-tag">Most Popular</span>
+          <div>
+            <span class="pill-badge" style="font-size:11px;">Royal All-50 Bundle</span>
+            <div class="price-big">&#8377;999</div>
+            <div style="font-size:12.5px; color:var(--ink-muted);">One-time &bull; All 50 themes forever</div>
+            <ul class="price-list">
+              <li><strong>All 50 wedding themes unlocked</strong></li>
+              <li>Switch themes anytime (Mehendi, Sangeet, Shaadi, Reception)</li>
+              <li>Unlimited watermark-free 3-Page A5 PDFs</li>
+              <li>Unlimited HD PNG Cover Photos &amp; 9:16 Videos</li>
+              <li>Couple Portrait Photo Frame Studio (4 shapes)</li>
+              <li>RSVP Dashboard + 1-Click CSV Export</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-gold" data-open-plan="all50" data-price="999" style="width:100%;">Unlock All 50 Themes &rarr;</button>
+        </div>
+
+        <!-- Plan 3 -->
+        <div class="pricing-card">
+          <div>
+            <span class="pill-badge" style="font-size:11px;">Wedding Planners / 10-Pack</span>
+            <div class="price-big">&#8377;4,999</div>
+            <div style="font-size:12.5px; color:var(--ink-muted);">10 client invitations &bull; ~&#8377;499 each</div>
+            <ul class="price-list">
+              <li>All 50 themes across 10 client weddings</li>
+              <li>White-label PDF &amp; HD Photo exports</li>
+              <li>Separate RSVP &amp; Wishes lists per event</li>
+              <li>Priority WhatsApp onboarding &amp; support</li>
+              <li>Custom font &amp; colour consultation</li>
+              <li>GST invoice available on request</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-maroon" data-open-plan="studio10" data-price="4999" style="width:100%;">Get Studio 10-Pack &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="chkTitle">Complete Checkout</h3>
+          <p id="chkSubtitle" style="margin:2px 0 0; font-size:12px; opacity:0.85;"></p>
+        </div>
+        <button type="button" id="closeChkBtn" class="btn btn-sm" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.28);">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label for="chkCoupon">Promo Code</label>
+          <div style="display:flex; gap:8px;">
+            <input id="chkCoupon" type="text" placeholder="Enter SHUBH50 or FREE100" style="text-transform:uppercase; font-weight:700;" />
+            <button type="button" id="applyCouponBtn" class="btn btn-maroon">Apply</button>
+          </div>
+          <div style="margin-top:6px; font-size:11.5px; color:var(--gold-dark);">
+            Try:
+            <button type="button" class="btn btn-sm" data-code="SHUBH50" style="padding:2px 8px; font-size:11px;">SHUBH50 (50% Off)</button>
+            <button type="button" class="btn btn-sm" data-code="FREE100" style="padding:2px 8px; font-size:11px;">FREE100 (Free Test)</button>
+          </div>
+        </div>
+
+        <div class="pay-tabs">
+          <button type="button" class="pay-tab active" data-pm="upi">UPI / QR</button>
+          <button type="button" class="pay-tab" data-pm="card">Card</button>
+          <button type="button" class="pay-tab" data-pm="netbanking">Netbanking</button>
+        </div>
+
+        <div id="pm-upi" class="card" style="padding:14px; box-shadow:none;">
+          <label for="upiInp">UPI ID (GPay / PhonePe / Paytm)</label>
+          <input id="upiInp" type="text" value="couple@okhdfcbank" />
+        </div>
+        <div id="pm-card" class="card" style="padding:14px; box-shadow:none; display:none;">
+          <div class="form-group"><label for="cardNo">Card Number</label><input id="cardNo" type="text" value="4242 4242 4242 4242" /></div>
+          <div class="form-row">
+            <div><label for="cardExp">Expiry</label><input id="cardExp" type="text" value="12/29" /></div>
+            <div><label for="cardCvv">CVV</label><input id="cardCvv" type="text" value="842" /></div>
+          </div>
+        </div>
+        <div id="pm-netbanking" class="card" style="padding:14px; box-shadow:none; display:none;">
+          <label for="bankSel">Bank</label>
+          <select id="bankSel"><option>HDFC Bank</option><option>State Bank of India</option><option>ICICI Bank</option><option>Axis Bank</option></select>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--blush); padding:12px 14px; border-radius:14px;">
+          <div>
+            <div style="font-size:11px; color:var(--ink-muted);">Total Payable</div>
+            <div id="chkTotal" class="font-serif" style="font-size:28px; font-weight:700; color:var(--maroon); line-height:1;">&#8377;299</div>
+          </div>
+          <button type="button" id="payConfirmBtn" class="btn btn-maroon">Pay &amp; Unlock &rarr;</button>
+        </div>
+
+        <div style="font-size:11px; color:#7C4A03; background:#FEF3C7; border:1px solid #FDE68A; border-radius:10px; padding:9px 11px;">
+          <strong>Demo Checkout Mode:</strong> No real charge occurs. Tap <em>Pay &amp; Unlock</em> (or apply <code>FREE100</code>) to instantly unlock watermark-free PDF, Photo &amp; Video exports across the site. Plug in your live Razorpay key in <code>themes-data.js</code> for production.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="themes-data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    ShubhApp.mountChrome("pricing");
+
+    var reqTheme = ShubhApp.getQueryParam("theme") || ShubhStore.getData().selectedTheme;
+    var chkState = { plan: "single", basePrice: 299, discount: 0, method: "upi" };
+
+    function renderUnlockBanner() {
+      var u = ShubhStore.getUnlock();
+      var box = document.getElementById("activeUnlockBanner");
+      if (u.all) {
+        box.innerHTML = '<span class="pill-badge" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">&#10003; All 50 Themes Unlocked! <a href="builder.html" style="margin-left:8px; text-decoration:underline;">Go to Live Studio &rarr;</a></span>';
+      } else if (u.slugs && u.slugs.length) {
+        box.innerHTML = '<span class="pill-badge" style="background:#DCFCE7; border-color:#86EFAC; color:#166534;">&#10003; ' + u.slugs.length + ' Theme(s) Unlocked <a href="builder.html" style="margin-left:8px; text-decoration:underline;">Open Studio &rarr;</a></span>';
+      }
+    }
+    renderUnlockBanner();
+
+    function updateChkUi() {
+      var finalAmt = Math.max(0, Math.round(chkState.basePrice * (1 - chkState.discount / 100)));
+      document.getElementById("chkTotal").textContent = "₹" + finalAmt;
+      document.getElementById("payConfirmBtn").textContent = finalAmt === 0 ? "Unlock Free Now →" : "Pay ₹" + finalAmt + " & Unlock →";
+      document.querySelectorAll(".pay-tab").forEach(function (t) {
+        t.classList.toggle("active", t.getAttribute("data-pm") === chkState.method);
+      });
+      ["upi", "card", "netbanking"].forEach(function (m) {
+        document.getElementById("pm-" + m).style.display = m === chkState.method ? "block" : "none";
+      });
+    }
+
+    document.querySelectorAll("[data-open-plan]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        chkState.plan = btn.getAttribute("data-open-plan");
+        chkState.basePrice = Number(btn.getAttribute("data-price"));
+        var themeObj = ShubhStore.getThemeBySlug(reqTheme);
+        document.getElementById("chkSubtitle").textContent = chkState.plan === "single"
+          ? "Unlocking: " + themeObj.name
+          : (chkState.plan === "all50" ? "Unlocking All 50 Wedding Themes" : "Studio 10-Invitation Planner Pack");
+        updateChkUi();
+        document.getElementById("checkoutModal").classList.add("open");
+      });
+    });
+
+    document.getElementById("closeChkBtn").addEventListener("click", function () {
+      document.getElementById("checkoutModal").classList.remove("open");
+    });
+
+    document.querySelectorAll(".pay-tab").forEach(function (t) {
+      t.addEventListener("click", function () {
+        chkState.method = t.getAttribute("data-pm");
+        updateChkUi();
+      });
+    });
+
+    function applyCode(raw) {
+      var code = String(raw || "").trim().toUpperCase();
+      document.getElementById("chkCoupon").value = code;
+      if (code === "SHUBH50") { chkState.discount = 50; ShubhApp.showToast("SHUBH50 applied (50% OFF)!"); }
+      else if (code === "FREE100") { chkState.discount = 100; ShubhApp.showToast("FREE100 applied (₹0 Test Unlock)!"); }
+      else { chkState.discount = 0; if (code) ShubhApp.showToast("Try SHUBH50 or FREE100"); }
+      updateChkUi();
+    }
+
+    document.getElementById("applyCouponBtn").addEventListener("click", function () {
+      applyCode(document.getElementById("chkCoupon").value);
+    });
+    document.querySelectorAll("[data-code]").forEach(function (b) {
+      b.addEventListener("click", function () { applyCode(b.getAttribute("data-code")); });
+    });
+
+    document.getElementById("payConfirmBtn").addEventListener("click", function () {
+      var btn = this;
+      var amt = Math.max(0, Math.round(chkState.basePrice * (1 - chkState.discount / 100)));
+      btn.disabled = true; btn.textContent = "Verifying Payment...";
+      setTimeout(function () {
+        var orderId = "SHUBH-" + Math.floor(100000 + Math.random() * 900000);
+        ShubhStore.addOrderUnlock(chkState.plan, amt, reqTheme, orderId);
+        document.getElementById("checkoutModal").classList.remove("open");
+        btn.disabled = false;
+        renderUnlockBanner();
+        ShubhApp.showToast("Payment confirmed (" + orderId + ")! Redirecting to Studio...");
+        setTimeout(function () { window.location.href = "builder.html?theme=" + reqTheme; }, 1100);
+      }, 900);
+    });
+  </script>
+</body>
+</html>
